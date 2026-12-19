@@ -1,5 +1,6 @@
 package frc.robot.subsystems.arm.factory;
 
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.MagnetSensorConfigs;
@@ -57,11 +58,11 @@ public class KrakenX60ArmBuilder {
 	protected static Arm build(String logPath) {
 		Phoenix6DynamicMotionMagicRequest positionRequest = Robot.ROBOT_TYPE.isReal()
 			? Phoenix6RequestBuilder.build(
-				new DynamicMotionMagicVoltage(0, 0, 0, 0).withSlot(0).withUpdateFreqHz(RobotConstants.DEFAULT_CANIVORE_REQUEST_FREQUENCY_HERTZ),
+				new DynamicMotionMagicVoltage(0, 0, 0).withSlot(0).withUpdateFreqHz(RobotConstants.DEFAULT_CANIVORE_REQUEST_FREQUENCY_HERTZ),
 				0,
 				ENABLE_FOC
 			)
-			: Phoenix6RequestBuilder.build(new DynamicMotionMagicVoltage(0, 0, 0, 0).withSlot(1), 0, ENABLE_FOC);
+			: Phoenix6RequestBuilder.build(new DynamicMotionMagicVoltage(0, 0, 0).withSlot(1), 0, ENABLE_FOC);
 		Phoenix6Request<Double> voltageRequest = Phoenix6RequestBuilder.build(new VoltageOut(0), ENABLE_FOC);
 
 		TalonFXMotor motor = new TalonFXMotor(logPath, IDs.TalonFXIDs.ARM, buildSysidConfig(), buildArmSimulation());
@@ -181,7 +182,7 @@ public class KrakenX60ArmBuilder {
 	}
 
 	private static IAngleEncoder buildRealEncoder(String logPath) {
-		CANcoder canCoder = new CANcoder(IDs.CANCoderIDs.ARM.id(), IDs.CANCoderIDs.ARM.busChain().getChainName());
+		CANcoder canCoder = new CANcoder(IDs.CANCoderIDs.ARM.id(), new CANBus(IDs.CANCoderIDs.ARM.busChain().getChainName()));
 		CANCoderEncoder encoder = new CANCoderEncoder(logPath + "/Encoder", canCoder);
 		CANcoderConfiguration configuration = buildEncoderConfig(encoder);
 		if (
