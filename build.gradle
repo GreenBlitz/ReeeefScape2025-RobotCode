@@ -1,8 +1,9 @@
 import edu.wpi.first.gradlerio.GradleRIOPlugin
+import groovy.json.JsonSlurper
 
 plugins {
 	id "java"
-	id "edu.wpi.first.GradleRIO" version "2025.3.2"
+	id "edu.wpi.first.GradleRIO" version "2026.2.1"
 	id "com.diffplug.spotless" version "6.25.0"
 }
 
@@ -15,7 +16,6 @@ def ROBOT_MAIN_CLASS = "frc.Main"
 def COMPUTER_MAIN_CLASS = "frc.ComputerMain"
 def ROUTER_IP = "10.45.90.2"
 def USB_B_IP = "172.22.11.2"
-
 def IPS = [ROUTER_IP, USB_B_IP]
 def reachableIP
 

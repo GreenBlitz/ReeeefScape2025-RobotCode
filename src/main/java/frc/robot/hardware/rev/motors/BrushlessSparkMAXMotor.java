@@ -1,5 +1,6 @@
 package frc.robot.hardware.rev.motors;
 
+import com.revrobotics.spark.ClosedLoopSlot;
 import com.revrobotics.spark.SparkLowLevel;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -45,10 +46,10 @@ public class BrushlessSparkMAXMotor extends SparkMaxMotor implements Controllabl
 	public void applyRequest(IRequest<?> request) {
 		if (request instanceof SparkMaxRequest<?> sparkMaxRequest) {
 			motor.getClosedLoopController()
-				.setReference(
+				.setSetpoint(
 					sparkMaxRequest.getSparkMaxCompatibleSetPoint(),
 					sparkMaxRequest.getControlType(),
-					sparkMaxRequest.getPidSlot(),
+					ClosedLoopSlot.fromInt(sparkMaxRequest.getPidSlot()),
 					sparkMaxRequest.getFeedforwardGain()
 				);
 		} else {

@@ -3,6 +3,7 @@ package frc.robot.hardware.phoenix6.motors;
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.Follower;
+import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -76,7 +77,12 @@ public class TalonFXMotor extends Phoenix6Device implements ControllableMotor {
 
 		for (int i = 0; i < followers.length; i++) {
 			followers[i] = new TalonFXWrapper(followerConfig.followerIDs[i].id());
-			followers[i].setControl(new Follower(main.getDeviceID(), followerConfig.followerIDs[i].opposeMain()));
+			followers[i].setControl(
+				new Follower(
+					main.getDeviceID(),
+					followerConfig.followerIDs[i].opposeMain() ? MotorAlignmentValue.Opposed : MotorAlignmentValue.Aligned
+				)
+			);
 			BaseStatusSignal.setUpdateFrequencyForAll(
 				RobotConstants.DEFAULT_SIGNALS_FREQUENCY_HERTZ,
 				followers[i].getPosition(),
