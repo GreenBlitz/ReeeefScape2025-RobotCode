@@ -77,7 +77,12 @@ public class TalonFXMotor extends Phoenix6Device implements ControllableMotor {
 
 		for (int i = 0; i < followers.length; i++) {
 			followers[i] = new TalonFXWrapper(followerConfig.followerIDs[i].id());
-			followers[i].setControl(new Follower(main.getDeviceID(), followerConfig.followerIDs[i].opposeMain() ? MotorAlignmentValue.Opposed : MotorAlignmentValue.Aligned));
+			followers[i].setControl(
+				new Follower(
+					main.getDeviceID(),
+					followerConfig.followerIDs[i].opposeMain() ? MotorAlignmentValue.Opposed : MotorAlignmentValue.Aligned
+				)
+			);
 			BaseStatusSignal.setUpdateFrequencyForAll(
 				RobotConstants.DEFAULT_SIGNALS_FREQUENCY_HERTZ,
 				followers[i].getPosition(),
